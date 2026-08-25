@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naitik Singh — AI Developer &amp; Automation Engineer</title>
+  <meta name="description" content="Naitik Singh — 2nd Year B.Tech CSE. AI, GenAI & Workflow Automation Developer."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ====== LOADER ====== -->
+  <div id="loader">
+    <div class="loader-bg-grid"></div>
+    <div class="loader-content">
+      <div class="loader-brand">
+        <span class="lb-char" style="--i:0">D</span><span class="lb-char" style="--i:1">E</span><span class="lb-char" style="--i:2">V</span><span class="lb-char" style="--i:3">E</span><span class="lb-char" style="--i:4">L</span><span class="lb-char" style="--i:5">O</span><span class="lb-char" style="--i:6">P</span><span class="lb-char" style="--i:7">E</span><span class="lb-char" style="--i:8">R</span><span class="lb-dot">.</span>
+      </div>
+      <div class="loader-progress-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-status fira" id="loaderStatus">initializing quantum core...</div>
+    </div>
+  </div>
+
+  <!-- ====== MATRIX RAIN OVERLAY CANVAS ====== -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- ====== CUSTOM CURSOR ====== -->
+  <div id="cur-outer"></div>
+  <div id="cur-inner"></div>
+  <!-- Cursor label -->
+  <div id="cur-label"></div>
+
+  <!-- ====== SCROLL PROGRESS ====== -->
+  <div id="scroll-prog"></div>
+
+  <!-- ====== NAV ====== -->
+  <nav id="nav">
+    <a href="#hero" class="nav-brand">
+      <span>DEVELOPER</span><span class="nb-dot">.</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nl">About</a></li>
+      <li><a href="#experience" class="nl">Experience</a></li>
+      <li><a href="#skills" class="nl">Skills</a></li>
+      <li><a href="#projects" class="nl">Projects</a></li>
+      <li><a href="#certificates" class="nl">Certificates</a></li>
+      <li><a href="#contact" class="nl">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- SFX Toggle -->
+      <button class="btn-sfx" id="sfxToggle" title="Toggle Cyber Audio FX" aria-label="Toggle SFX">
+        <span class="sfx-bars"><span></span><span></span><span></span></span>
+        <span class="sfx-txt fira">SFX: <span id="sfxState">ON</span></span>
+      </button>
+
+      <!-- Terminal Command Palette trigger -->
+      <button class="btn-cmd" id="cmdToggle" title="Interactive Cyber Terminal (Ctrl+K)">
+        <span class="cmd-badge fira">⌘K</span>
+        <span class="cmd-txt fira">CLI</span>
+      </button>
+
+      <a href="resume.pdf" class="btn-resume" download>⬇ Resume</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero">
+
+    <!-- 3D perspective grid -->
+    <div class="perspective-grid" id="perspGrid">
+      <div class="pg-lines-h"></div>
+      <div class="pg-lines-v"></div>
+    </div>
+
+    <!-- Aurora blobs that follow cursor -->
+    <div class="aurora-wrap" id="auroraWrap">
+      <div class="aurora-blob ab1" id="blob1"></div>
+      <div class="aurora-blob ab2" id="blob2"></div>
+      <div class="aurora-blob ab3" id="blob3"></div>
+    </div>
+
+    <!-- Noise grain -->
+    <div class="grain"></div>
+
+    <!-- Particle canvas -->
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+
+        <!-- Status pill -->
+        <div class="status-pill" data-reveal>
+          <span class="sp-dot"></span>
+          <span>Available — Open to Internships &amp; Collabs</span>
+        </div>
+
+        <!-- NAME -->
+        <div class="hero-name-block" data-reveal>
+          <p class="hn-hey fira">// Hello, I'm</p>
+          <h1 class="hero-name">
+            <span class="hn-line">Naitik</span>
+            <span class="hn-line hn-gold" id="glitchName" data-text="Singh">Singh</span>
+          </h1>
+          <div class="hero-role fira">
+            <span class="hr-bracket">[ </span>
+            <span id="typewriter"></span><span class="twr-cursor">▌</span>
+            <span class="hr-bracket"> ]</span>
+          </div>
+        </div>
+
+        <!-- BIO -->
+        <p class="hero-bio" data-reveal>
+          <strong>B.Tech Computer Science (AI &amp; ML)</strong> student at GLA University.<br/>
+          Building real-world solutions with <em>Artificial Intelligence, LLMs, NLP &amp; Web Systems.</em>
+        </p>
+
+        <!-- CTA -->
+        <div class="hero-cta" data-reveal>
+          <a href="#projects" class="btn-gold" id="ctaWork">
+            <span class="bg-gold-fill"></span>
+            <span class="btn-label">⚡ See My Work</span>
+          </a>
+          <a href="resume.pdf" class="btn-ghost" download>
+            ⬇ Download CV
+          </a>
+        </div>
+
+        <!-- SOCIALS -->
+        <div class="hero-socials" data-reveal>
+          <a href="https://github.com/natiksingh700" target="_blank" class="hs-link" data-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/naitik-singh-7a1520381" target="_blank" class="hs-link" data-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="mailto:natiksingh700@gmail.com" class="hs-link" data-label="Email">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right: Avatar orb -->
+      <div class="hero-right" data-reveal-right>
+        <div class="avatar-scene" id="avatarScene">
+          <!-- Outer spinning rings -->
+          <div class="ar-ring ring-1"></div>
+          <div class="ar-ring ring-2"></div>
+          <div class="ar-ring ring-3"></div>
+          <!-- Core -->
+          <div class="avatar-core">
+            <div class="ac-inner">
+              <span class="ac-initials" id="glitchAvatar">DEVELOPER</span>
+            </div>
+          </div>
+          <!-- Orbiting dot -->
+          <div class="orbit-dot od1"></div>
+          <div class="orbit-dot od2"></div>
+        </div>
+        <!-- Floating skill tags -->
+        <div class="float-tag ft1" data-float="0">🤖 GenAI &amp; LLMs</div>
+        <div class="float-tag ft2" data-float="1">🔄 n8n Automations</div>
+        <div class="float-tag ft3" data-float="2">🚀 IIT Jammu Intern</div>
+        <div class="float-tag ft4" data-float="3">☁️ Azure Cloud</div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>SCROLL TO EXPLORE</span>
+    </div>
+  </section>
+
+  <!-- ====== MARQUEE STRIP ====== -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <div class="marquee-track fira">
+        <span class="mt-item">Python</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Java</span><span class="mt-sep">✦</span>
+        <span class="mt-item">C / C++</span><span class="mt-sep">✦</span>
+        <span class="mt-item">JavaScript</span><span class="mt-sep">✦</span>
+        <span class="mt-item">React</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Node.js</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Generative AI</span><span class="mt-sep">✦</span>
+        <span class="mt-item">LLMs</span><span class="mt-sep">✦</span>
+        <span class="mt-item">PyTorch</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Hugging Face</span><span class="mt-sep">✦</span>
+        <span class="mt-item">PostgreSQL</span><span class="mt-sep">✦</span>
+        <span class="mt-item">MongoDB</span><span class="mt-sep">✦</span>
+        <span class="mt-item">n8n Automations</span><span class="mt-sep">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="mt-item">Python</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Java</span><span class="mt-sep">✦</span>
+        <span class="mt-item">C / C++</span><span class="mt-sep">✦</span>
+        <span class="mt-item">JavaScript</span><span class="mt-sep">✦</span>
+        <span class="mt-item">React</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Node.js</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Generative AI</span><span class="mt-sep">✦</span>
+        <span class="mt-item">LLMs</span><span class="mt-sep">✦</span>
+        <span class="mt-item">PyTorch</span><span class="mt-sep">✦</span>
+        <span class="mt-item">Hugging Face</span><span class="mt-sep">✦</span>
+        <span class="mt-item">PostgreSQL</span><span class="mt-sep">✦</span>
+        <span class="mt-item">MongoDB</span><span class="mt-sep">✦</span>
+        <span class="mt-item">n8n Automations</span><span class="mt-sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>01 — About</div>
+      <h2 class="sec-title" data-reveal>Engineering <span class="gold">Intelligence</span></h2>
+
+      <div class="about-grid">
+        <div class="about-text-col">
+          <p class="about-big" data-reveal>
+            Motivated <mark>B.Tech Computer Science (AI &amp; ML)</mark> student at GLA University, Mathura.
+          </p>
+          <p class="about-p" data-reveal>
+            Practical exposure to <strong>Artificial Intelligence, Machine Learning, Generative AI, and full-stack web engineering</strong>. Trained at <strong>IIT Jammu</strong> on fine-tuning transformer-based NLP models with Hugging Face &amp; PyTorch, Agentic AI, and production workflows.
+          </p>
+          <p class="about-p" data-reveal>
+            Passionate about building real-world technology solutions — from automated school portals to cinematic OTT platforms and intelligent AI workflows.
+          </p>
+          <div class="about-cta-row" data-reveal>
+            <a href="https://github.com/natiksingh700" target="_blank" class="underline-link">GitHub: @natiksingh700 (Naitik Singh) →</a>
+          </div>
+        </div>
+
+        <div class="about-right-col">
+
+          <!-- Code card -->
+          <div class="code-card glass fira" data-reveal>
+            <div class="cc-header">
+              <span class="cc-dot cc-red"></span>
+              <span class="cc-dot cc-yellow"></span>
+              <span class="cc-dot cc-green"></span>
+              <span class="cc-fname">naitik_profile.json</span>
+            </div>
+            <div class="cc-body">
+              <div class="cc-line"><span class="cc-key">"name"</span>: <span class="cc-str">"Naitik Singh"</span>,</div>
+              <div class="cc-line"><span class="cc-key">"degree"</span>: <span class="cc-str">"B.Tech CSE (AI &amp; ML)"</span>,</div>
+              <div class="cc-line"><span class="cc-key">"college"</span>: <span class="cc-str">"GLA University, Mathura (2025-2029)"</span>,</div>
+              <div class="cc-line"><span class="cc-key">"location"</span>: <span class="cc-str">"Mathura, Uttar Pradesh"</span>,</div>
+              <div class="cc-line"><span class="cc-key">"phone"</span>: <span class="cc-str">"+91 7300746351"</span>,</div>
+              <div class="cc-line"><span class="cc-key">"email"</span>: <span class="cc-link"><a href="mailto:natiksingh700@gmail.com">"natiksingh700@gmail.com"</a></span>,</div>
+              <div class="cc-line"><span class="cc-key">"github"</span>: <span class="cc-link"><a href="https://github.com/natiksingh700" target="_blank">"github.com/natiksingh700"</a></span>,</div>
+              <div class="cc-line"><span class="cc-key">"languages"</span>: [<span class="cc-str">"English"</span>, <span class="cc-str">"Hindi"</span>],</div>
+              <div class="cc-line"><span class="cc-key">"status"</span>: <span class="cc-green">"open_to_internships ✅"</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== EXPERIENCE & TRAINING ====== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>02 — Experience</div>
+      <h2 class="sec-title" data-reveal>Training &amp; <span class="gold">Hackathons</span></h2>
+      <p class="sec-sub" data-reveal>Hands-on AI internships, real-world civic solutions, and rigorous engineering programs.</p>
+
+      <div class="timeline" data-reveal>
+        <!-- IIT Jammu Summer Training & Internship -->
+        <div class="tl-entry">
+          <div class="tl-year fira">June – July 2026<br/><span style="color:var(--muted); font-size:0.75rem;">1.5 Months</span></div>
+          <div class="tl-node"><div class="tl-dot tl-dot-gold"></div></div>
+          <div class="tl-card glass">
+            <div class="tl-card-hdr">
+              <h3>AI/ML Summer Training &amp; Internship</h3>
+              <span class="tl-now-badge">⭐ IIT Jammu</span>
+            </div>
+            <p class="tl-org">Indian Institute of Technology Jammu × Techible</p>
+            <p class="tl-desc">
+              Hands-on intensive training in <strong>Artificial Intelligence, Machine Learning, Generative AI, and Agentic AI</strong>. Worked directly with transformer-based NLP models and practical production-grade AI application development.
+            </p>
+            <p class="tl-desc" style="margin-top: 8px; color: #ddd;">
+              <strong>Key Learnings:</strong> Fine-tuning transformer models with Hugging Face &amp; PyTorch · LLM fundamentals · Agentic AI workflows · Semantic Search · Practical AI system deployment.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">LLMs</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">Hugging Face</span>
+              <span class="tag">Agentic AI</span>
+              <span class="tag">NLP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- IIT Jammu AI Hackathon -->
+        <div class="tl-entry">
+          <div class="tl-year fira">Summer 2026<br/><span style="color:var(--muted); font-size:0.75rem;">Hackathon</span></div>
+          <div class="tl-node"><div class="tl-dot"></div></div>
+          <div class="tl-card glass">
+            <div class="tl-card-hdr">
+              <h3>AI Hackathon — Public Safety &amp; Governance</h3>
+              <span class="tl-winner-badge">🏆 Civic Solution</span>
+            </div>
+            <p class="tl-org">IIT Jammu AI Challenge</p>
+            <p class="tl-desc">
+              Engineered an <strong>AI-powered Public Safety and Governance solution</strong> focused on solving real-world civic challenges.
+            </p>
+            <p class="tl-desc" style="margin-top: 8px; color: #ddd;">
+              <strong>Core Focus:</strong> AI-based automated problem solving · Public Safety · Governance &amp; Civic Tech · Real-world solution design.
+            </p>
+            <div class="tl-tags">
+              <span class="tag">AI Hackathon</span>
+              <span class="tag">Public Safety</span>
+              <span class="tag">Governance</span>
+              <span class="tag">Civic Tech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SKILLS ====== -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>03 — Skills</div>
+      <h2 class="sec-title" data-reveal>Technical <span class="gold">Arsenal</span></h2>
+      <p class="sec-sub" data-reveal>Technologies, frameworks, and tools I use to build scalable systems.</p>
+
+      <div class="skills-grid">
+        <!-- Skill bars col -->
+        <div class="skill-bars" data-reveal>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>Generative AI, LLMs &amp; Agentic AI (PyTorch / Hugging Face)</span><span class="sb-pct fira">92%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="92"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>Python &amp; Machine Learning / NLP</span><span class="sb-pct fira">90%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="90"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>n8n Workflow Automation &amp; APIs</span><span class="sb-pct fira">92%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="92"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>Full Stack Web (React, Node.js, JavaScript, HTML5/CSS3)</span><span class="sb-pct fira">88%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="88"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>Core Programming (C, C++, Java)</span><span class="sb-pct fira">85%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="85"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-hdr"><span>Databases (PostgreSQL, MongoDB, MySQL)</span><span class="sb-pct fira">86%</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="86"></div></div>
+          </div>
+        </div>
+
+        <!-- Tech grid -->
+        <div class="tech-grid" data-reveal>
+          <div class="tg-item" data-reveal-stagger>🐍<span>Python</span></div>
+          <div class="tg-item" data-reveal-stagger>🤖<span>LLMs / GenAI</span></div>
+          <div class="tg-item" data-reveal-stagger>🔥<span>PyTorch</span></div>
+          <div class="tg-item" data-reveal-stagger>🤗<span>Hugging Face</span></div>
+          <div class="tg-item" data-reveal-stagger>🔄<span>n8n</span></div>
+          <div class="tg-item" data-reveal-stagger>⚛️<span>React</span></div>
+          <div class="tg-item" data-reveal-stagger>🟢<span>Node.js</span></div>
+          <div class="tg-item" data-reveal-stagger>✨<span>JavaScript</span></div>
+          <div class="tg-item" data-reveal-stagger>☕<span>Java</span></div>
+          <div class="tg-item" data-reveal-stagger>⚡<span>C / C++</span></div>
+          <div class="tg-item" data-reveal-stagger>🐘<span>PostgreSQL</span></div>
+          <div class="tg-item" data-reveal-stagger>🍃<span>MongoDB</span></div>
+          <div class="tg-item" data-reveal-stagger>🐬<span>MySQL</span></div>
+          <div class="tg-item" data-reveal-stagger>☁️<span>Azure</span></div>
+          <div class="tg-item" data-reveal-stagger>🐙<span>Git / GitHub</span></div>
+          <div class="tg-item" data-reveal-stagger>🚀<span>Vercel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>04 — Projects</div>
+      <h2 class="sec-title" data-reveal>Things I've <span class="gold">Shipped</span></h2>
+      <p class="sec-sub" data-reveal>Real code. Real impact. Production deployments.</p>
+    </div>
+
+    <!-- Full-width projects -->
+    <div class="projects-list">
+
+      <!-- PROJECT 1 — BIG FEATURED: PRIME STREAM -->
+      <div class="proj-row proj-featured" data-reveal>
+        <div class="container">
+          <div class="proj-inner">
+            <div class="proj-left">
+              <div class="proj-num fira">01</div>
+              <div class="proj-badge">⭐ Featured Project</div>
+              <h3 class="proj-title">PRIME STREAM</h3>
+              <p class="proj-desc"><strong>Cinema Without Limits.</strong> Developed an OTT-platform concept focused on high-performance content management, multi-language audio/content support, and a scalable database-backed architecture with responsive cinematic aesthetics.</p>
+              <div class="proj-tags">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Vercel</span>
+              </div>
+              <div class="proj-links">
+                <a href="https://github.com/natiksingh700/OTT-platform-" target="_blank" class="plink">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  Code Repo
+                </a>
+                <a href="https://ott-platform-cpqv-ten.vercel.app/" target="_blank" class="plink plink-gold">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M10 6v2H5v11h11v-5h2v7H3V7h7zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3h8z"/></svg>
+                  🚀 Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="proj-right">
+              <div class="proj-window">
+                <div class="pw-bar">
+                  <span class="pw-btn r"></span>
+                  <span class="pw-btn y"></span>
+                  <span class="pw-btn g"></span>
+                  <span class="pw-url fira">ott-platform-cpqv-ten.vercel.app</span>
+                </div>
+                <div class="pw-screen">
+                  <!-- Animated code lines in the "browser" -->
+                  <div class="pw-code">
+                    <div class="pw-code-line" style="--w:70%;--c:var(--gold)"></div>
+                    <div class="pw-code-line" style="--w:40%;--c:#61afef"></div>
+                    <div class="pw-code-line" style="--w:85%;--c:#98c379"></div>
+                    <div class="pw-code-line" style="--w:55%;--c:#c678dd"></div>
+                    <div class="pw-code-line" style="--w:30%;--c:var(--gold)"></div>
+                    <div class="pw-code-line" style="--w:65%;--c:#61afef"></div>
+                    <div class="pw-code-line" style="--w:75%;--c:#e06c75"></div>
+                    <div class="pw-code-line" style="--w:45%;--c:#98c379"></div>
+                    <div class="pw-code-line" style="--w:60%;--c:var(--gold)"></div>
+                    <div class="pw-code-line" style="--w:80%;--c:#c678dd"></div>
+                    <div class="pw-code-line" style="--w:35%;--c:#61afef"></div>
+                    <div class="pw-code-line" style="--w:90%;--c:#98c379"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects grid -->
+      <div class="container">
+        <div class="proj-cards-grid">
+
+          <!-- PROJECT 2: ResultForge -->
+          <div class="proj-card glass" data-reveal>
+            <div class="pc-top">
+              <span class="pc-num fira">02</span>
+              <div class="pc-links">
+                <a href="https://github.com/natiksingh700/result-forge-" target="_blank" class="pcl" title="Code Repository">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </a>
+                <a href="https://lnkd.in/gWK8-GCk" target="_blank" class="pcl pcl-live" title="Live Demo">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M10 6v2H5v11h11v-5h2v7H3V7h7zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3h8z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="pc-title">Result Generator Portal</h3>
+            <p class="pc-desc">Developed a web-based result-generation portal for schools with CSV record import, automated grade calculation, access-code based workflows, and export-oriented report card generation.</p>
+            <div class="pc-tags">
+              <span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- PROJECT 3: VOYX Dashboard -->
+          <div class="proj-card glass" data-reveal>
+            <div class="pc-top">
+              <span class="pc-num fira">03</span>
+              <div class="pc-links">
+                <a href="https://github.com/natiksingh700/Dashboard-" target="_blank" class="pcl" title="Code Repository">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                </a>
+                <a href="https://natiksingh700.github.io/Dashboard-/" target="_blank" class="pcl pcl-live" title="Live Demo">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M10 6v2H5v11h11v-5h2v7H3V7h7zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3h8z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="pc-title">VOYX — Sales &amp; Admin Dashboard</h3>
+            <p class="pc-desc">Interactive sales management &amp; analytics admin dashboard featuring real-time metric tracking, revenue graphs, user analytics, and structured data tables.</p>
+            <div class="pc-tags">
+              <span class="tag">Admin Dashboard</span><span class="tag">Analytics</span><span class="tag">JavaScript</span><span class="tag">Charts</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="center-row" data-reveal>
+          <a href="https://github.com/natiksingh700" target="_blank" class="btn-ghost">
+            All Projects on GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CERTIFICATES & ACHIEVEMENTS ====== -->
+  <section id="certificates" class="section">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>05 — Credentials</div>
+      <h2 class="sec-title" data-reveal>
+        Certifications &amp; <span class="gold">Badges</span>
+      </h2>
+      <p class="sec-sub" data-reveal>Verified credentials, technical certifications, and specialized workshops.</p>
+
+      <div class="certs-grid">
+        <!-- CERT 1: IIT Jammu -->
+        <div class="cert-card glass" data-reveal>
+          <div class="cert-glow"></div>
+          <div class="cert-top">
+            <div class="cert-badge-icon iit-badge">🏛️</div>
+            <div class="cert-meta">
+              <span class="cert-issuer">IIT Jammu × Techible</span>
+              <span class="cert-status verified">✓ Verified</span>
+            </div>
+          </div>
+          <h3 class="cert-title">AI (LLMs, GenAI, Automation &amp; AI Agents)</h3>
+          <p class="cert-desc">Summer School 2026 certification covering hands-on development with Large Language Models, Generative AI, prompt engineering, and intelligent AI agents.</p>
+          <div class="cert-tags">
+            <span class="tag">IIT Jammu</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">GenAI</span>
+            <span class="tag">AI Agents</span>
+          </div>
+          <div class="cert-footer">
+            <button class="btn-cert-view" onclick="openCertModal('AI (LLMs, GenAI, Automation &amp; AI Agents)', 'Indian Institute of Technology Jammu (IIT Jammu) — Summer School 2026', '🏛️', 'certificates/iit-jammu.jpg', '✓ Verified by IIT Jammu &amp; Techible', 'https://www.linkedin.com/posts/naitik-singh-7a1520381_iitjammu-ai-artificialintelligence-activity-7495415506246520832-EE8u')">
+              <span>🔍 View Certificate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CERT 2: Azure AZ-900 -->
+        <div class="cert-card glass" data-reveal>
+          <div class="cert-glow"></div>
+          <div class="cert-top">
+            <div class="cert-badge-icon azure-badge">☁️</div>
+            <div class="cert-meta">
+              <span class="cert-issuer">Microsoft</span>
+              <span class="cert-status verified">✓ Certified</span>
+            </div>
+          </div>
+          <h3 class="cert-title">Microsoft Certified: Azure Fundamentals (AZ-900)</h3>
+          <p class="cert-desc">Official Microsoft certification demonstrating foundational cloud expertise across Azure architecture, compute, networking, security, governance, and cloud management.</p>
+          <div class="cert-tags">
+            <span class="tag">Microsoft Azure</span>
+            <span class="tag">AZ-900</span>
+            <span class="tag">Cloud Computing</span>
+          </div>
+          <div class="cert-footer">
+            <button class="btn-cert-view" onclick="openCertModal('Microsoft Certified: Azure Fundamentals (AZ-900)', 'Microsoft Official Certification', '☁️', 'certificates/azure-900.jpg', '✓ Official Microsoft Certified Credential', 'https://www.linkedin.com/posts/naitik-singh-7a1520381_proud-to-share-that-ive-officially-earned-activity-7462826642218856448-UXxa')">
+              <span>🔍 View Certificate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CERT 3: n8n Workflow Automation -->
+        <div class="cert-card glass" data-reveal>
+          <div class="cert-glow"></div>
+          <div class="cert-top">
+            <div class="cert-badge-icon n8n-badge">🔄</div>
+            <div class="cert-meta">
+              <span class="cert-issuer">n8n Academy</span>
+              <span class="cert-status verified">✓ Certified</span>
+            </div>
+          </div>
+          <h3 class="cert-title">n8n Workflow Automation: Essentials</h3>
+          <p class="cert-desc">Certified in workflow automation, API triggers, complex data routing, webhooks, and building AI-powered automated workflows using n8n.</p>
+          <div class="cert-tags">
+            <span class="tag">n8n</span>
+            <span class="tag">Workflow Automation</span>
+            <span class="tag">APIs</span>
+            <span class="tag">AI Workflows</span>
+          </div>
+          <div class="cert-footer">
+            <button class="btn-cert-view" onclick="openCertModal('n8n Workflow Automation: Essentials', 'n8n Academy — Certified Automation Specialist', '🔄', 'certificates/n8n.jpg', '✓ Verified by n8n Academy', 'https://www.linkedin.com/posts/naitik-singh-7a1520381_n8n-automation-ai-activity-7483994288373264384-hxK2')">
+              <span>🔍 View Certificate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CERT 4: Skill India / NSDC -->
+        <div class="cert-card glass" data-reveal>
+          <div class="cert-glow"></div>
+          <div class="cert-top">
+            <div class="cert-badge-icon skill-badge">🇮🇳</div>
+            <div class="cert-meta">
+              <span class="cert-issuer">NSDC · Skill India Digital</span>
+              <span class="cert-status verified">✓ Certified</span>
+            </div>
+          </div>
+          <h3 class="cert-title">Web Design &amp; Development</h3>
+          <p class="cert-desc">Skilling certification from National Skill Development Corporation (NSDC) through Skill India Digital Hub covering responsive web principles, frontend architecture, and UX.</p>
+          <div class="cert-tags">
+            <span class="tag">Skill India</span>
+            <span class="tag">NSDC</span>
+            <span class="tag">Frontend</span>
+            <span class="tag">Web Design</span>
+          </div>
+          <div class="cert-footer">
+            <button class="btn-cert-view" onclick="openCertModal('Web Design &amp; Development', 'NSDC &amp; Skill India Digital Hub (SIDH)', '🇮🇳', 'certificates/skill-india.jpg', '✓ Verified by NSDC / Skill India', 'https://www.linkedin.com/posts/naitik-singh-7a1520381_skillindia-nsdc-webdevelopment-activity-7477320414336155649-GK-X')">
+              <span>🔍 View Certificate</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="sec-eyebrow" data-reveal>06 — Contact</div>
+      <h2 class="sec-title" data-reveal>
+        Let's <span class="gold">Build</span><br/>Something
+      </h2>
+      <p class="sec-sub" data-reveal>Got a project, internship offer, or just wanna talk AI &amp; code? Hit me up.</p>
+
+      <div class="contact-grid">
+        <!-- LEFT -->
+        <div class="contact-left" data-reveal>
+          <p class="contact-bigline">Don't just <span class="gold">scroll</span> — say <span class="gold">hello.</span></p>
+          <div class="contact-links">
+            <a href="mailto:natiksingh700@gmail.com" class="cl-item">
+              <span class="cl-icon">📧</span>
+              <div><div class="cl-lbl">Email</div><div class="cl-val">natiksingh700@gmail.com</div></div>
+              <span class="cl-arrow">→</span>
+            </a>
+            <a href="tel:+917300746351" class="cl-item">
+              <span class="cl-icon">📱</span>
+              <div><div class="cl-lbl">Phone / WhatsApp</div><div class="cl-val">+91 7300746351</div></div>
+              <span class="cl-arrow">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/naitik-singh-7a1520381" target="_blank" class="cl-item">
+              <span class="cl-icon">💼</span>
+              <div><div class="cl-lbl">LinkedIn</div><div class="cl-val">linkedin.com/in/naitik-singh</div></div>
+              <span class="cl-arrow">→</span>
+            </a>
+            <a href="https://github.com/natiksingh700" target="_blank" class="cl-item">
+              <span class="cl-icon">💻</span>
+              <div><div class="cl-lbl">GitHub</div><div class="cl-val">github.com/natiksingh700 (Naitik Singh)</div></div>
+              <span class="cl-arrow">→</span>
+            </a>
+            <div class="cl-item" style="cursor: default;">
+              <span class="cl-icon">📍</span>
+              <div><div class="cl-lbl">Location</div><div class="cl-val">Mathura, Uttar Pradesh, India</div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <form class="contact-form glass" id="contactForm" data-reveal>
+          <h3 class="form-hdr">Send a Message 📩</h3>
+          <div class="form-row-2">
+            <div class="fg">
+              <label for="fn">Name</label>
+              <input type="text" id="fn" name="name" placeholder="Your Name" required/>
+            </div>
+            <div class="fg">
+              <label for="fe">Email</label>
+              <input type="email" id="fe" name="email" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="fs">Subject</label>
+            <input type="text" id="fs" name="subject" placeholder="Internship / Collab / Just saying hi" required/>
+          </div>
+          <div class="fg">
+            <label for="fm">Message</label>
+            <textarea id="fm" name="message" rows="5" placeholder="Tell me what's on your mind..." required></textarea>
+          </div>
+          <button type="submit" class="btn-gold btn-full" id="formBtn">
+            <span class="bg-gold-fill"></span>
+            <span class="btn-label" id="formBtnLabel">⚡ Send It</span>
+          </button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-brand">DEVELOPER<span class="nb-dot">.</span></span>
+          <p>Crafted with 🔥 by <span class="gold">Naitik Singh</span></p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/natiksingh700" target="_blank">GitHub (@natiksingh700)</a>
+          <a href="https://www.linkedin.com/in/naitik-singh-7a1520381" target="_blank">LinkedIn</a>
+          <a href="mailto:natiksingh700@gmail.com">Email</a>
+        </div>
+        <p class="footer-copy">© 2026 Naitik Singh · Built with pure HTML/CSS/JS ⚡</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== CERTIFICATE PREVIEW MODAL ====== -->
+  <div class="cert-modal-backdrop" id="certModal" onclick="closeCertModal(event)">
+    <div class="cert-modal-dialog glass" onclick="event.stopPropagation()">
+      <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close modal">✕</button>
+      <div class="cert-modal-header">
+        <div class="cert-modal-icon" id="modalIcon">📜</div>
+        <div>
+          <h3 class="cert-modal-title" id="modalTitle">Certificate Title</h3>
+          <p class="cert-modal-sub" id="modalSub">Issuer / Subtitle</p>
+        </div>
+      </div>
+      <div class="cert-modal-body">
+        <div class="cert-img-container" id="modalImgContainer">
+          <img id="modalImg" src="" alt="Certificate" onerror="this.style.display='none'; document.getElementById('modalImgFallback').style.display='flex';" onload="this.style.display='block'; document.getElementById('modalImgFallback').style.display='none';"/>
+          <div class="cert-img-fallback" id="modalImgFallback">
+            <div class="cif-icon">🖼️</div>
+            <p class="cif-text">Photo/Image Placeholder</p>
+            <span class="cif-hint fira">Place your certificate photo in <code>portfolio/certificates/</code> folder</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-modal-footer">
+        <span class="cert-modal-note fira" id="modalNote">✓ Verified Credential</span>
+        <div style="display: flex; gap: 12px;">
+          <a id="modalLink" href="#" target="_blank" class="btn-cert-view" style="width: auto; padding: 6px 14px; font-size: 0.82rem;">🔗 View on LinkedIn</a>
+          <button class="btn-ghost sm" onclick="closeCertModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  <!-- ====== INTERACTIVE CYBER TERMINAL CLI (Ctrl+K) ====== -->
+  <div class="cmd-backdrop" id="cmdModal" onclick="closeCmdModal(event)">
+    <div class="cmd-dialog glass fira" onclick="event.stopPropagation()">
+      <div class="cmd-hdr">
+        <div class="cmd-dots">
+          <span class="cmd-dot r" onclick="closeCmdModal()"></span>
+          <span class="cmd-dot y"></span>
+          <span class="cmd-dot g"></span>
+        </div>
+        <div class="cmd-title">⚡ naitik@quantum-os: ~ (CLI Shell)</div>
+        <div class="cmd-shortcut">ESC to exit</div>
+      </div>
+      <div class="cmd-body" id="cmdOutput">
+        <div class="cmd-line cmd-banner">
+  _   _    _    ___ _____ ___ _  __  ____ ___ _   _  ____ _   _ 
+ | \ | |  / \  |_ _|_   _|_ _| |/ / / ___|_ _| \ | |/ ___| | | |
+ |  \| | / _ \  | |  | |  | || ' /  \___ \| ||  \| | |  _| |_| |
+ | |\  |/ ___ \ | |  | |  | || . \   ___) | || |\  | |_| |  _  |
+ |_| \_/_/   \_\___| |_| |___|_|\_\ |____/___|_| \_|\____|_| |_|
+        </div>
+        <div class="cmd-line cmd-welcome">
+          Welcome to <span class="gold">Naitik Singh's Cyber Shell</span> [Version 3.4.0]<br/>
+          Type <span class="cmd-badge-code">help</span> to view available system commands or click below:
+        </div>
+        <div class="cmd-quick-pills">
+          <button class="cqp-btn" onclick="execCmd('help')">help</button>
+          <button class="cqp-btn" onclick="execCmd('projects')">projects</button>
+          <button class="cqp-btn" onclick="execCmd('skills')">skills</button>
+          <button class="cqp-btn" onclick="execCmd('certs')">certs</button>
+          <button class="cqp-btn" onclick="execCmd('matrix')">matrix rain</button>
+          <button class="cqp-btn" onclick="execCmd('contact')">contact</button>
+          <button class="cqp-btn" onclick="execCmd('clear')">clear</button>
+        </div>
+      </div>
+      <div class="cmd-input-row">
+        <span class="cmd-prompt">visitor@naitik-os:~$</span>
+        <input type="text" id="cmdInput" class="fira" placeholder="Type a command (e.g. projects, certs, matrix)..." autocomplete="off" spellcheck="false"/>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
